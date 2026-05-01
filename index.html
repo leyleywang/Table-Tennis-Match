@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>双人乒乓球对战</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-wrapper">
+            <div class="scoreboard">
+                <div class="player-score" id="player1-score">0</div>
+                <div class="score-divider">:</div>
+                <div class="player-score" id="player2-score">0</div>
+            </div>
+            
+            <canvas id="gameCanvas"></canvas>
+            
+            <div class="game-overlay" id="startScreen">
+                <div class="overlay-content">
+                    <h1>双人乒乓球对战</h1>
+                    <p>玩家1: W/S 键控制左侧球拍</p>
+                    <p>玩家2: ↑/↓ 键控制右侧球拍</p>
+                    <p>先获得10分的玩家获胜!</p>
+                    <button class="btn" id="startBtn">开始游戏</button>
+                </div>
+            </div>
+            
+            <div class="game-overlay hidden" id="gameOverScreen">
+                <div class="overlay-content">
+                    <h1 id="winnerText">游戏结束</h1>
+                    <button class="btn" id="restartBtn">重新开始</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="settings-panel">
+            <h2>游戏设置</h2>
+            
+            <div class="setting-item">
+                <label for="paddleSize">球拍大小</label>
+                <input type="range" id="paddleSize" min="60" max="200" value="120">
+                <span id="paddleSizeValue">120px</span>
+            </div>
+            
+            <div class="setting-item">
+                <label for="ballSpeed">球速</label>
+                <input type="range" id="ballSpeed" min="3" max="15" value="6">
+                <span id="ballSpeedValue">6</span>
+            </div>
+            
+            <div class="setting-item">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="effectsMode">
+                    <span>特效模式</span>
+                </label>
+            </div>
+            
+            <div class="controls-info">
+                <h3>操作说明</h3>
+                <div class="player-controls">
+                    <div class="player-1-controls">
+                        <h4>玩家1 (左侧)</h4>
+                        <p><kbd>W</kbd> 向上</p>
+                        <p><kbd>S</kbd> 向下</p>
+                    </div>
+                    <div class="player-2-controls">
+                        <h4>玩家2 (右侧)</h4>
+                        <p><kbd>↑</kbd> 向上</p>
+                        <p><kbd>↓</kbd> 向下</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
