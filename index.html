@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>双人乒乓球对战</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-wrapper">
+            <div class="top-bar">
+                <div class="scoreboard">
+                    <div class="player-score" id="player1-score">0</div>
+                    <div class="score-divider">:</div>
+                    <div class="player-score" id="player2-score">0</div>
+                </div>
+                <button class="settings-btn" id="settingsBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    设置
+                </button>
+            </div>
+            
+            <canvas id="gameCanvas"></canvas>
+            
+            <div class="game-overlay" id="startScreen">
+                <div class="overlay-content">
+                    <h1>双人乒乓球对战</h1>
+                    <p>玩家1: W/S 键控制左侧球拍</p>
+                    <p>玩家2: ↑/↓ 键控制右侧球拍</p>
+                    <p>先获得10分的玩家获胜!</p>
+                    <button class="btn" id="startBtn">开始游戏</button>
+                </div>
+            </div>
+            
+            <div class="game-overlay hidden" id="gameOverScreen">
+                <div class="overlay-content">
+                    <h1 id="winnerText">游戏结束</h1>
+                    <button class="btn" id="restartBtn">重新开始</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="settings-modal-overlay hidden" id="settingsModalOverlay">
+        <div class="settings-modal">
+            <div class="modal-header">
+                <h2>游戏设置</h2>
+                <button class="close-btn" id="closeSettingsBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="setting-item">
+                    <label for="paddleSize">球拍大小</label>
+                    <input type="range" id="paddleSize" min="60" max="200" value="120">
+                    <span id="paddleSizeValue">120px</span>
+                </div>
+                
+                <div class="setting-item">
+                    <label for="ballSpeed">球速</label>
+                    <input type="range" id="ballSpeed" min="3" max="15" value="6">
+                    <span id="ballSpeedValue">6</span>
+                </div>
+                
+                <div class="setting-item">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="effectsMode" checked>
+                        <span>特效模式 (默认开启)</span>
+                    </label>
+                </div>
+                
+                <div class="controls-info">
+                    <h3>操作说明</h3>
+                    <div class="player-controls">
+                        <div class="player-1-controls">
+                            <h4>玩家1 (左侧)</h4>
+                            <p><kbd>W</kbd> 向上</p>
+                            <p><kbd>S</kbd> 向下</p>
+                        </div>
+                        <div class="player-2-controls">
+                            <h4>玩家2 (右侧)</h4>
+                            <p><kbd>↑</kbd> 向上</p>
+                            <p><kbd>↓</kbd> 向下</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
