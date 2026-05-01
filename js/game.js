@@ -16,7 +16,7 @@ export class Game {
         this.settings = {
             paddleHeight: GameConfig.PADDLE_HEIGHT,
             ballSpeed: GameConfig.BALL_SPEED,
-            effectsMode: false,
+            effectsMode: true,
         };
         
         this.initGameObjects();
@@ -66,7 +66,37 @@ export class Game {
         startBtn.addEventListener('click', () => this.startGame());
         restartBtn.addEventListener('click', () => this.restartGame());
         
+        this.setupSettingsModal();
         this.setupSettings();
+    }
+    
+    setupSettingsModal() {
+        const settingsBtn = document.getElementById('settingsBtn');
+        const settingsModalOverlay = document.getElementById('settingsModalOverlay');
+        const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+        
+        const openModal = () => {
+            settingsModalOverlay.classList.remove('hidden');
+        };
+        
+        const closeModal = () => {
+            settingsModalOverlay.classList.add('hidden');
+        };
+        
+        settingsBtn.addEventListener('click', openModal);
+        closeSettingsBtn.addEventListener('click', closeModal);
+        
+        settingsModalOverlay.addEventListener('click', (e) => {
+            if (e.target === settingsModalOverlay) {
+                closeModal();
+            }
+        });
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !settingsModalOverlay.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
     }
     
     setupSettings() {
@@ -75,6 +105,8 @@ export class Game {
         const ballSpeedSlider = document.getElementById('ballSpeed');
         const ballSpeedValue = document.getElementById('ballSpeedValue');
         const effectsModeCheckbox = document.getElementById('effectsMode');
+        
+        effectsModeCheckbox.checked = this.settings.effectsMode;
         
         paddleSizeSlider.addEventListener('input', (e) => {
             const value = parseInt(e.target.value);
